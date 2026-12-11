@@ -119,7 +119,7 @@ export function Booking({ property: p }: { property: BookingProperty }) {
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         data-testid="mobile-bar"
       >
-        <div className="flex items-center justify-between gap-4 px-6 py-3">
+        <div className="flex items-center justify-between gap-4 px-3 sm:px-6 py-3">
           <div className="min-w-0">
             {ready && range.from && range.to ? (
               <>
@@ -439,10 +439,10 @@ function Sheet({
             onDragEnd={(_, info) => {
               if (info.offset.y > 120 || info.velocity.y > 500) onClose();
             }}
-            className="relative max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-[20px] bg-white px-6 pb-[calc(24px+env(safe-area-inset-bottom))] pt-2 md:max-w-[460px] md:rounded-[20px] md:p-8"
+            className="relative max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-[20px] bg-white px-3 sm:px-6 pb-[calc(24px+env(safe-area-inset-bottom))] pt-2 md:max-w-[460px] md:rounded-[20px] md:p-8"
           >
             <div
-              className="-mx-6 -mt-2 flex touch-none justify-center pb-3 pt-2 md:hidden"
+              className="-mx-3 sm:-mx-6 -mt-2 flex touch-none justify-center pb-3 pt-2 md:hidden"
               onPointerDown={(e) => drag.start(e)}
               aria-hidden
             >

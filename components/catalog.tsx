@@ -135,7 +135,7 @@ export function Catalog() {
   return (
     <>
       <header className="nav-material sticky top-0 z-40">
-        <div className="mx-auto max-w-[1280px] px-6 md:px-12">
+        <div className="mx-auto max-w-[1280px] px-3 sm:px-6 md:px-12">
           <div className="flex h-16 items-center justify-between gap-6 md:grid md:grid-cols-[1fr_auto_1fr]">
             <Wordmark />
             <CategoryNav
@@ -152,7 +152,7 @@ export function Catalog() {
             groupId="nav-mobile"
             active={category}
             onChange={setCategory}
-            className="-mx-6 px-6 pb-3 md:hidden"
+            className="-mx-3 sm:-mx-6 px-3 sm:px-6 pb-3 md:hidden"
           />
 
           <div className="flex justify-center pb-4 pt-2 md:pb-5">
@@ -257,10 +257,10 @@ export function Catalog() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1280px] flex-1 px-6 pb-24 pt-8 md:px-12 md:pt-10">
+      <main className="mx-auto w-full max-w-[1280px] flex-1 px-3 sm:px-6 pb-24 pt-4 sm:pt-8 md:px-12 md:pt-10">
         <OffersHero />
 
-        <div className="flex flex-col gap-2 pb-10 pt-16 md:flex-row md:items-end md:justify-between md:gap-12">
+        <div className="flex flex-col gap-2 pb-5 sm:pb-10 pt-8 sm:pt-16 md:flex-row md:items-end md:justify-between md:gap-12">
           <div className="min-w-0">
             {activeCity && (
               <p className="pb-1 text-[15px] text-ink-2" data-testid="location-eyebrow">
@@ -285,7 +285,10 @@ export function Catalog() {
         </div>
 
         <div ref={gridRef} />
-        <motion.ul layout className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.ul
+          layout
+          className="grid grid-cols-1 gap-x-4 sm:gap-x-8 gap-y-6 sm:gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+        >
           <AnimatePresence mode="popLayout" initial={false}>
             {pageItems.map((p, i) => (
               <motion.li
@@ -314,7 +317,7 @@ export function Catalog() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.32, ease: easeOut }}
-              className="flex flex-col items-center rounded-[20px] bg-grouped px-6 py-20 text-center"
+              className="flex flex-col items-center rounded-[20px] bg-grouped px-3 sm:px-6 py-20 text-center"
               data-testid="coming-soon"
             >
               {category === "experiencias" ? (
@@ -344,7 +347,7 @@ export function Catalog() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="rounded-[20px] bg-grouped px-6 py-16 text-center"
+              className="rounded-[20px] bg-grouped px-3 sm:px-6 py-8 sm:py-16 text-center"
               data-testid="empty-state"
             >
               <p className="text-[17px] font-semibold">Nada disponible con estos filtros.</p>
@@ -528,7 +531,11 @@ function Pagination({
   const first = (page - 1) * PAGE_SIZE + 1;
   const last = Math.min(page * PAGE_SIZE, total);
   return (
-    <nav aria-label="Paginación" className="flex flex-col items-center gap-4 pt-16" data-testid="pagination">
+    <nav
+      aria-label="Paginación"
+      className="flex flex-col items-center gap-4 pt-8 sm:pt-16"
+      data-testid="pagination"
+    >
       <div className="flex items-center gap-2">
         <motion.button
           type="button"

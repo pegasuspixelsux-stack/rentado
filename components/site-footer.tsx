@@ -64,8 +64,8 @@ function ColumnTitle({ children }: { children: React.ReactNode }) {
 export function SiteFooter() {
   return (
     <footer className="nav-surface" data-testid="site-footer">
-      <div className="mx-auto max-w-[1280px] px-6 pb-10 pt-16 md:px-12">
-        <div className="grid grid-cols-1 gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-[1280px] px-3 sm:px-6 pb-5 sm:pb-10 pt-8 sm:pt-16 md:px-12">
+        <div className="grid grid-cols-1 gap-5 sm:gap-10 pb-6 sm:pb-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* 1 · Brand */}
           <div data-footer-col="brand" className="flex flex-col gap-3">
             <Link href="/" className="flex items-center gap-2 text-white" aria-label="Rentado, inicio">

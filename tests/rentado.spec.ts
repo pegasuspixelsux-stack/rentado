@@ -112,8 +112,13 @@ test.describe("Catálogo", () => {
 
     await pagination.getByRole("button", { name: "Página siguiente" }).click();
     await expect(cards).toHaveCount(TOTAL - PAGE);
-    await expect(page.getByTestId("pagination-range")).toHaveText(`Mostrando ${PAGE + 1}–${TOTAL} de ${TOTAL}`);
-    await expect(pagination.getByRole("button", { name: "Página 2" })).toHaveAttribute("aria-current", "page");
+    await expect(page.getByTestId("pagination-range")).toHaveText(
+      `Mostrando ${PAGE + 1}–${TOTAL} de ${TOTAL}`,
+    );
+    await expect(pagination.getByRole("button", { name: "Página 2" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     await pagination.getByRole("button", { name: "Página 1" }).click();
     await expect(cards).toHaveCount(PAGE);
 
@@ -201,7 +206,13 @@ test.describe("Catálogo", () => {
 
     const nav = page.getByRole("navigation", { name: "Categorías" }).locator("visible=true");
     await expect(nav).toHaveCount(1);
-    await expect(nav.getByRole("button")).toHaveText(["Todos", "Casas", "Apartamentos", "Experiencias", "Servicios"]);
+    await expect(nav.getByRole("button")).toHaveText([
+      "Todos",
+      "Casas",
+      "Apartamentos",
+      "Experiencias",
+      "Servicios",
+    ]);
     await expect(nav.locator("svg")).toHaveCount(5);
 
     // Underwater navy surface, white ink, frosted white search bar.
@@ -212,7 +223,9 @@ test.describe("Catálogo", () => {
     expect(await toolbar.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("blur");
 
     await nav.getByRole("button", { name: "Casas" }).click();
-    await expect(page.getByTestId("results-count")).toHaveText(`${count((p) => p.type === "casa")} alojamientos`);
+    await expect(page.getByTestId("results-count")).toHaveText(
+      `${count((p) => p.type === "casa")} alojamientos`,
+    );
     await nav.getByRole("button", { name: "Apartamentos" }).click();
     await expect(cards).toHaveCount(count((p) => p.type === "apartamento"));
     await nav.getByRole("button", { name: "Experiencias" }).click();
@@ -233,7 +246,8 @@ test.describe("Catálogo", () => {
     await expect(signIn).toContainText("Iniciar sesión");
     await expect(signIn.locator("svg")).toHaveCount(1);
     const box = (await signIn.boundingBox())!;
-    const edge = vw >= 1280 ? (vw + 1280) / 2 - 48 : vw - (vw >= 768 ? 48 : 24);
+    const inset = vw >= 768 ? 48 : vw >= 640 ? 24 : 12; // mobile padding is halved
+    const edge = vw >= 1280 ? (vw + 1280) / 2 - inset : vw - inset;
     expect(Math.abs(box.x + box.width - edge)).toBeLessThan(2);
     expect(box.y).toBeLessThan(40);
     await signIn.click();
@@ -275,11 +289,15 @@ test.describe("Catálogo", () => {
     const summer = page.getByTestId("summer");
     await summer.scrollIntoViewIfNeeded();
     expect(await summer.getByTestId("destination-card").count()).toBe(7);
-    expect(await page.getByTestId("summer-track").evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    expect(await page.getByTestId("summer-track").evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(
+      true,
+    );
 
     await summer.getByRole("button", { name: /Punta del Diablo/ }).click();
     await expect(page.getByTestId("catalog-title")).toHaveText("Punta del Diablo");
-    await expect(page.getByTestId("property-card")).toHaveCount(count((p) => p.zoneSlug === "punta-del-diablo"));
+    await expect(page.getByTestId("property-card")).toHaveCount(
+      count((p) => p.zoneSlug === "punta-del-diablo"),
+    );
     await expectNoHorizontalOverflow(page);
     expect(errors, errors.join("\n")).toEqual([]);
   });
@@ -331,12 +349,18 @@ test.describe("Pie de página", () => {
         await expect(footer.getByRole("link", { name: label, exact: true })).toBeVisible();
       }
       await expect(page.getByTestId("footer-phone")).toHaveText("091 028 324");
-      await expect(page.getByTestId("footer-phone").locator("span")).toHaveCSS("font-variant-numeric", "tabular-nums");
+      await expect(page.getByTestId("footer-phone").locator("span")).toHaveCSS(
+        "font-variant-numeric",
+        "tabular-nums",
+      );
       await expect(footer).toContainText("Punta del Este, Maldonado, Uruguay");
 
       const legal = page.getByTestId("footer-legal");
       await expect(legal).toContainText("© 2026 Rentado. Todos los derechos reservados.");
-      await expect(legal.getByRole("link", { name: "Política de privacidad" })).toHaveAttribute("href", "/privacidad");
+      await expect(legal.getByRole("link", { name: "Política de privacidad" })).toHaveAttribute(
+        "href",
+        "/privacidad",
+      );
       await expect(legal.getByRole("link", { name: "Términos de uso" })).toHaveAttribute("href", "/terminos");
       await expectNoHorizontalOverflow(page);
     }
@@ -348,7 +372,14 @@ test.describe("Pie de página", () => {
   });
 
   test("todas las rutas del pie existen", async ({ page }) => {
-    for (const path of ["/privacidad", "/terminos", "/admin", "/zonas", "/como-reservar", "/preguntas-frecuentes"]) {
+    for (const path of [
+      "/privacidad",
+      "/terminos",
+      "/admin",
+      "/zonas",
+      "/como-reservar",
+      "/preguntas-frecuentes",
+    ]) {
       const res = await page.goto(path);
       expect(res?.status(), path).toBe(200);
       await expect(page.locator("h1")).toBeVisible();
@@ -398,7 +429,9 @@ test.describe("Ficha del alojamiento", () => {
     expect(await cards.count()).toBeGreaterThanOrEqual(4);
     await expect(cards.first()).toContainText("Punta del Diablo"); // same zone first
     await expect(cards.filter({ hasText: "Casa de madera frente a La Viuda" })).toHaveCount(0);
-    expect(await page.getByTestId("similar-track").evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    expect(await page.getByTestId("similar-track").evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(
+      true,
+    );
     await expectNoHorizontalOverflow(page);
     expect(errors, errors.join("\n")).toEqual([]);
   });
@@ -507,7 +540,8 @@ test.describe("Ficha del alojamiento", () => {
     }
     const calendar = scope.getByTestId("calendar");
     let start = 1; // first free run of minNights
-    while (Array.from({ length: offer.minNights }, (_, i) => start + i).some((d) => p.blocked.includes(d))) start++;
+    while (Array.from({ length: offer.minNights }, (_, i) => start + i).some((d) => p.blocked.includes(d)))
+      start++;
     await pickDay(calendar, await dayFromToday(page, start));
     await pickDay(calendar, await dayFromToday(page, start + offer.minNights));
 
@@ -515,9 +549,13 @@ test.describe("Ficha del alojamiento", () => {
     const discount = Math.round((subtotal * offer.percent) / 100);
     const total = subtotal - discount + p.cleaning;
     await expect(scope.getByTestId("discount")).toBeVisible();
-    await expect.poll(async () => norm(await scope.getByTestId("discount").textContent())).toBe(norm(`−${usd(discount)}`));
+    await expect
+      .poll(async () => norm(await scope.getByTestId("discount").textContent()))
+      .toBe(norm(`−${usd(discount)}`));
     await expect(scope.getByTestId("total")).toHaveAttribute("data-value", String(total));
-    await expect.poll(async () => norm(await scope.getByTestId("total").textContent())).toBe(norm(usd(total)));
+    await expect
+      .poll(async () => norm(await scope.getByTestId("total").textContent()))
+      .toBe(norm(usd(total)));
     expect(errors, errors.join("\n")).toEqual([]);
   });
 });

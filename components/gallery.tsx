@@ -155,7 +155,7 @@ export function Gallery({ photos, title }: { photos: Photo[]; title: string }) {
               <NavButton side="left" onClick={() => go(-1)} />
               <NavButton side="right" onClick={() => go(1)} />
             </div>
-            <p className="px-6 pb-6 text-center text-[13px] text-ink-2">{photos[index].alt}</p>
+            <p className="px-3 sm:px-6 pb-6 text-center text-[13px] text-ink-2">{photos[index].alt}</p>
           </motion.div>
         )}
       </AnimatePresence>

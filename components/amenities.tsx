@@ -32,7 +32,7 @@ const amenityMap: Record<AmenityKey, { icon: LucideIcon; label: string }> = {
 
 export function Amenities({ items }: { items: AmenityKey[] }) {
   return (
-    <ul className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-x-4 sm:gap-x-8 gap-y-4 sm:grid-cols-2">
       {items.map((key) => {
         const { icon: Icon, label } = amenityMap[key];
         return (

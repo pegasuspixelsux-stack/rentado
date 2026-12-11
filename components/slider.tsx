@@ -46,7 +46,7 @@ export function Slider({
   };
 
   return (
-    <section className="pt-20" data-testid={testId} aria-label={title}>
+    <section className="pt-10 sm:pt-20" data-testid={testId} aria-label={title}>
       <div className="flex items-end justify-between gap-6 pb-6">
         <div className="min-w-0">
           <h2 className="display text-[28px] font-semibold md:text-[34px]">{title}</h2>
@@ -64,7 +64,7 @@ export function Slider({
       <ul
         ref={track}
         onScroll={measure}
-        className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-8 overflow-x-auto px-6 pb-2 md:-mx-12 md:scroll-px-12 md:px-12"
+        className="no-scrollbar -mx-3 sm:-mx-6 flex snap-x snap-mandatory scroll-px-3 sm:scroll-px-6 gap-4 sm:gap-8 overflow-x-auto px-3 sm:px-6 pb-2 md:-mx-12 md:scroll-px-12 md:px-12"
         data-testid={testId ? `${testId}-track` : undefined}
       >
         {children.map((child, i) => (

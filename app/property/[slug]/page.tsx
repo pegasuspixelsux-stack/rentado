@@ -48,7 +48,7 @@ export default function PropertyPage({ params }: PageProps<"/property/[slug]">) 
 function PropertyHeader() {
   return (
     <SiteHeader>
-      <div className="-mx-6 flex h-11 items-center px-6 shadow-[inset_0_0.5px_0_rgba(255,255,255,0.1)] md:-mx-12 md:px-12">
+      <div className="-mx-3 sm:-mx-6 flex h-11 items-center px-3 sm:px-6 shadow-[inset_0_0.5px_0_rgba(255,255,255,0.1)] md:-mx-12 md:px-12">
         <Link
           href="/"
           className="-ml-2 flex items-center gap-1 rounded-full px-2 py-1 text-[15px] text-white/80 transition-colors hover:text-white"
@@ -65,7 +65,10 @@ function PropertyHeader() {
 /** Quiet placeholder with the page's real geometry, so nothing shifts when content streams in. */
 function PropertySkeleton() {
   return (
-    <main className="mx-auto w-full max-w-[1280px] flex-1 px-6 pt-8 md:px-12 md:pt-12" aria-busy="true">
+    <main
+      className="mx-auto w-full max-w-[1280px] flex-1 px-3 sm:px-6 pt-4 sm:pt-8 md:px-12 md:pt-12"
+      aria-busy="true"
+    >
       <div className="h-5 w-40 rounded-full bg-grouped" />
       <div className="mt-3 h-10 w-2/3 max-w-[520px] rounded-[14px] bg-grouped md:h-12" />
       <div className="mt-6 aspect-[4/3] rounded-[20px] bg-grouped md:mt-8 md:aspect-[2/1]" />
@@ -90,7 +93,7 @@ function PropertyBody({ slug }: { slug: string }) {
 
   return (
     <>
-      <main className="mx-auto w-full max-w-[1280px] flex-1 px-6 pb-16 pt-8 md:px-12 md:pt-12 lg:pb-24">
+      <main className="mx-auto w-full max-w-[1280px] flex-1 px-3 sm:px-6 pb-8 sm:pb-16 pt-4 sm:pt-8 md:px-12 md:pt-12 lg:pb-24">
         <div className="pb-6 md:pb-8">
           <p className="text-[15px] text-ink-2">{locationLabel(p)}</p>
           <h1 className="display pt-1 text-[32px] font-semibold md:text-[48px]">{p.title}</h1>
@@ -98,12 +101,12 @@ function PropertyBody({ slug }: { slug: string }) {
 
         <Gallery photos={p.photos} title={p.title} />
 
-        <div className="grid grid-cols-1 gap-16 pt-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:pt-16">
+        <div className="grid grid-cols-1 gap-8 sm:gap-16 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:pt-16">
           <article className="min-w-0">
             <p className="tnum text-[15px] text-ink-2">{specLine(p)}</p>
             <p className="display max-w-[30ch] pt-3 text-[24px] font-semibold md:text-[28px]">{p.summary}</p>
 
-            <div className="flex flex-col gap-4 pt-8 text-[17px] leading-relaxed text-ink-2">
+            <div className="flex flex-col gap-4 pt-4 sm:pt-8 text-[17px] leading-relaxed text-ink-2">
               {p.description.map((d) => (
                 <p key={d} className="max-w-[62ch]">
                   {d}
@@ -185,7 +188,7 @@ function PropertyBody({ slug }: { slug: string }) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="hairline-t mt-12 pt-10">
+    <section className="hairline-t mt-6 sm:mt-12 pt-5 sm:pt-10">
       <h2 className="display pb-6 text-[22px] font-semibold">{title}</h2>
       {children}
     </section>
